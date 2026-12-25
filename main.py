@@ -10,9 +10,14 @@ LINE = (
 
 
 def main() -> None:
+    # Normalize: drop any trailing newline(s) so the file ends with
+    # exactly one, and guard the entry's length/one-line contract.
+    line = LINE.rstrip("\r\n")
+    assert 1 <= len(line) <= 160, f"entry length {len(line)} outside 1-160"
+    assert "\n" not in line and "\r" not in line, "entry must be one line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+        fh.write(line + "\n")
 
 
 if __name__ == "__main__":
